@@ -1,4 +1,3 @@
-// --- Modal canvas ---
 const overlay  = document.getElementById("overlay");
 const mCanvas  = document.getElementById("modalCanvas");
 const digitsEl = document.getElementById("digits");
@@ -32,7 +31,6 @@ mCanvas.addEventListener("mouseover", e => {
 });
 window.addEventListener("mouseup", () => mPaint = false);
 
-// --- Przyciski cyfr (0-9) ---
 for (let d = 0; d < 10; d++) {
     const b = document.createElement("button");
     b.textContent = d;
@@ -46,7 +44,6 @@ function setLabel(d) {
     [...digitsEl.children].forEach(x => x.classList.toggle("active", +x.dataset.d === d));
 }
 
-// --- Otwieranie / zamykanie ---
 function openModal(sample) {
     editId = sample ? sample.id : null;
     document.getElementById("modalTitle").textContent = sample
@@ -59,17 +56,14 @@ function openModal(sample) {
 
 function closeModal() { overlay.classList.remove("open"); }
 
-// Nasłuchuje na żądanie otwarcia modala z gallery.js
 document.addEventListener("openModal", e => openModal(e.detail));
 
 document.getElementById("modalClose").addEventListener("click", closeModal);
 document.getElementById("modalCancel").addEventListener("click", closeModal);
 overlay.addEventListener("click", e => { if (e.target === overlay) closeModal(); });
 
-// --- Zapis ---
 document.getElementById("modalSave").addEventListener("click", () => {
     const pixelBits = mCells.map(c => c.classList.contains("on") ? 1 : 0);
-    // Informuje gallery.js o zapisie przez CustomEvent
     document.dispatchEvent(new CustomEvent("modalSaved", {
         detail: { editId, label: curLabel, pixelBits }
     }));

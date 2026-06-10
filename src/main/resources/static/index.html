@@ -25,7 +25,6 @@
 
     <div class="stack">
 
-      <!-- 01 ROZPOZNAWANIE -->
       <section class="card">
         <div class="sec-head">
           <div class="kicker"><span class="num">01</span> · Rozpoznawanie</div>
@@ -49,11 +48,11 @@
           </div>
           <div class="result">
             <div class="result-top">
-              <div class="pred-box"><span id="predDigit">7</span></div>
+              <div class="pred-box"><span id="predDigit">—</span></div>
               <div class="pred-meta">
                 <div class="lbl">Predykcja</div>
-                <div class="big">Cyfra <span id="predLabel">7</span></div>
-                <div class="conf">ufność <span id="predConf">92.4%</span></div>
+                <div class="big">Cyfra <span id="predLabel">—</span></div>
+                <div class="conf">ufność <span id="predConf">—</span></div>
               </div>
             </div>
             <div class="bars" id="bars"></div>
@@ -61,7 +60,6 @@
         </div>
       </section>
 
-      <!-- 02 ZBIÓR TRENINGOWY -->
       <section class="card">
         <div class="sec-head">
           <div class="kicker"><span class="num">02</span> · Dane treningowe</div>
@@ -91,7 +89,6 @@
         <div class="gallery" id="gallery"></div>
       </section>
 
-      <!-- 03 DOKUMENTACJA -->
       <section class="card">
         <div class="sec-head">
           <div class="kicker"><span class="num">03</span> · Dokumentacja</div>
@@ -99,15 +96,15 @@
           <p class="sub">Te same operacje co w interfejsie graficznym dostępne są programistycznie pod ścieżką /data.</p>
         </div>
         <div class="docs-block">
-          <p class="docs-lead">Aplikacja wystawia zasób <code>/data</code> reprezentujący zbiór przykładów treningowych. Odpowiedzi zwracane są w formacie JSON. Próbka opisana jest polami <code>label</code> (cyfra 0–9) oraz <code>pixelData</code> (zapis 100 komórek siatki).</p>
+          <p class="docs-lead">Aplikacja wystawia zasób <code>/data</code> reprezentujący zbiór przykładów treningowych. Odpowiedzi zwracane są w formacie JSON. Próbka opisana jest polami <code>label</code> (cyfra 0–9) oraz <code>pixelData</code> (ciąg 100 znaków: <code>0</code> lub <code>1</code>).</p>
           <div class="api-table">
-            <div class="api-row"><span class="verb get">GET</span><span class="path">/data</span><span class="desc">Zwraca listę wszystkich próbek. Opcjonalne parametry <code>?sortBy=label&amp;direction=asc</code> zwracają wynik posortowany.</span></div>
-            <div class="api-row"><span class="verb get">GET</span><span class="path">/data/{id}</span><span class="desc">Zwraca pojedynczą próbkę o podanym identyfikatorze.</span></div>
+            <div class="api-row"><span class="verb get">GET</span><span class="path">/data</span><span class="desc">Zwraca listę wszystkich próbek. Parametry opcjonalne: <code>sortBy=label|id</code> oraz <code>direction=asc|desc</code>. Przykład: <code>?sortBy=label&amp;direction=desc</code>.</span></div>
+            <div class="api-row"><span class="verb get">GET</span><span class="path">/data/{id}</span><span class="desc">Zwraca pojedynczą próbkę. Zwraca <code>404</code> jeśli nie istnieje.</span></div>
             <div class="api-row"><span class="verb post">POST</span><span class="path">/data</span><span class="desc">Tworzy nową próbkę. Ciało: <code>{ label, pixelData }</code>. Zwraca status <code>201</code>.</span></div>
             <div class="api-row"><span class="verb put">PUT</span><span class="path">/data/{id}</span><span class="desc">Aktualizuje istniejącą próbkę. Ciało: <code>{ label, pixelData }</code>.</span></div>
             <div class="api-row"><span class="verb del">DELETE</span><span class="path">/data/{id}</span><span class="desc">Usuwa próbkę ze zbioru. Zwraca status <code>204</code>.</span></div>
-            <div class="api-row"><span class="verb post">POST</span><span class="path">/data/predict</span><span class="desc">Klasyfikuje narysowany wzór. Ciało: <code>{ pixelData }</code>. Zwraca <code>{ digit }</code>.</span></div>
-            <div class="api-row"><span class="verb post">POST</span><span class="path">/data/train</span><span class="desc">Ponownie trenuje model na aktualnym zbiorze próbek.</span></div>
+            <div class="api-row"><span class="verb post">POST</span><span class="path">/data/predict</span><span class="desc">Klasyfikuje wzór. Ciało: <code>{ pixelData }</code>. Zwraca <code>{ digit, scores[10] }</code> — przewidywaną cyfrę i pewność dla każdej klasy 0–9.</span></div>
+            <div class="api-row"><span class="verb post">POST</span><span class="path">/data/train</span><span class="desc">Trenuje model. Parametr opcjonalny: <code>?epochs=100</code> (domyślnie 100). Wywoływane automatycznie po każdym dodaniu lub edycji próbki (50 epok). Przy starcie aplikacji trenuje z 500 epokami.</span></div>
           </div>
         </div>
       </section>
@@ -119,7 +116,6 @@
     </footer>
   </div>
 
-  <!-- MODAL -->
   <div class="overlay" id="overlay">
     <div class="modal">
       <div class="modal-head">
@@ -142,7 +138,6 @@
     </div>
   </div>
 
-  <!-- Kolejność ładowania ma znaczenie: app.js musi być pierwszy -->
   <script src="js/app.js"></script>
   <script src="js/canvas.js"></script>
   <script src="js/gallery.js"></script>

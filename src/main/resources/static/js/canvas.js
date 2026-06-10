@@ -1,8 +1,6 @@
-// --- Hero emblem ---
 const emblem = document.getElementById("emblem");
 if (emblem) emblem.innerHTML = bits(3).map(v => `<i class="${v ? "on" : ""}"></i>`).join("");
 
-// --- Główna siatka rysowania ---
 const canvas = document.getElementById("canvas");
 const cells = [];
 let painting = false, paintVal = 1;
@@ -18,7 +16,6 @@ for (let i = 0; i < 100; i++) {
 function setCell(i, v) { cells[i].classList.toggle("on", !!v); }
 function loadCanvas(arr) { for (let i = 0; i < 100; i++) setCell(i, arr[i]); }
 
-// Domyślnie załaduj cyfrę 7
 loadCanvas(bits(7));
 
 canvas.addEventListener("mousedown", e => {

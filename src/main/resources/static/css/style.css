@@ -29,7 +29,6 @@
   }
   .page{max-width:880px;margin:0 auto;padding:38px 28px 60px;}
 
-  /* ---------- Hero / strona tytułowa ---------- */
   .hero{
     display:grid;grid-template-columns:1fr auto;gap:52px;align-items:center;
     padding:24px 0 38px;margin-bottom:34px;border-bottom:1px solid var(--line);
@@ -64,7 +63,6 @@
   }
   .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
 
-  /* ---------- Section shell ---------- */
   .stack{display:flex;flex-direction:column;gap:26px;}
   section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
   .sec-head{padding:18px 22px 15px;border-bottom:1px solid var(--line);}
@@ -76,7 +74,6 @@
   .sec-head h2{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;}
   .sec-head .sub{margin:3px 0 0;font-size:12.5px;color:var(--ink-2);}
 
-  /* ---------- Recognize ---------- */
   .recog{display:grid;grid-template-columns:auto 1fr;gap:30px;padding:24px 22px;align-items:start;}
   .draw-wrap{display:flex;flex-direction:column;align-items:center;}
   .grid10{
@@ -95,7 +92,6 @@
   .draw-tools .btn{flex:1;}
   .hint{margin-top:11px;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);letter-spacing:.02em;text-align:center;}
 
-  /* ---------- Buttons ---------- */
   .btn{
     font-family:var(--sans);font-size:13px;font-weight:500;border-radius:var(--radius-sm);
     padding:10px 15px;cursor:pointer;border:1px solid var(--line-2);background:var(--surface);
@@ -108,7 +104,6 @@
   .btn svg{width:15px;height:15px;}
   .btn.sm{padding:8px 12px;font-size:12px;}
 
-  /* ---------- Result ---------- */
   .result{display:flex;flex-direction:column;gap:16px;min-width:0;}
   .result-top{display:flex;align-items:center;gap:16px;}
   .pred-box{
@@ -129,7 +124,6 @@
   .bar-row.top .fill{background:var(--accent);}
   .bar-row.top .v{color:var(--accent-strong);}
 
-  /* ---------- Training set ---------- */
   .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--surface-2);}
   .toolbar .count{font-family:var(--mono);font-size:12px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px 10px;}
   .toolbar .spacer{flex:1;}
@@ -164,14 +158,12 @@
   .icon-btn.del:hover{color:var(--danger);border-color:var(--danger);}
   .icon-btn svg{width:14px;height:14px;}
 
-  /* ---------- Verb badges ---------- */
   .verb{font-family:var(--mono);font-weight:600;border-radius:5px;padding:2px 8px;font-size:10.5px;letter-spacing:.04em;display:inline-block;text-align:center;}
   .verb.get{color:#1f7a4d;background:oklch(0.95 0.04 150);}
   .verb.post{color:var(--accent-strong);background:var(--accent-soft);}
   .verb.put{color:#9a6b00;background:oklch(0.95 0.05 80);}
   .verb.del{color:var(--danger);background:oklch(0.95 0.04 27);}
 
-  /* ---------- Documentation ---------- */
   .docs-block{padding:22px;}
   .docs-lead{font-size:13px;color:var(--ink-2);margin:0 0 18px;max-width:64ch;line-height:1.6;}
   .api-table{border:1px solid var(--line);border-radius:10px;overflow:hidden;}
@@ -184,10 +176,8 @@
   .arch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;}
   .arch-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);}
 
-  /* ---------- Footer ---------- */
   footer{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--ink-3);text-align:center;letter-spacing:.05em;}
 
-  /* ---------- Modal ---------- */
   .overlay{position:fixed;inset:0;background:rgba(29,28,25,.42);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;}
   .overlay.open{display:flex;}
   .modal{width:380px;max-width:100%;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;box-shadow:0 24px 60px -20px rgba(29,28,25,.4);overflow:hidden;animation:pop .16s ease-out;}
@@ -211,4 +201,9 @@
     .hero-title{font-size:38px;}
     .hero-emblem{align-items:flex-start;}
     .emblem-grid{--c:17px;}
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
   }

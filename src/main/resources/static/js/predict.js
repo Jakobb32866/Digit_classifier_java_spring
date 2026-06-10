@@ -1,4 +1,3 @@
-// --- Paski ufności ---
 const barsEl = document.getElementById("bars");
 
 function renderBars(scores) {
@@ -21,26 +20,28 @@ function updatePrediction(digit, confidence) {
     document.getElementById("predConf").textContent = (confidence * 100).toFixed(1) + "%";
 }
 
-// Domyślny wynik (placeholder przed pierwszym rozpoznaniem)
-const defaultScores = [0.004, 0.018, 0.031, 0.043, 0.002, 0.021, 0.006, 0.924, 0.052, 0.011];
-renderBars(defaultScores);
+async function runPredict() {
+    const pixelData = cells.map(c => c.classList.contains("on") ? "1" : "0").join("");
+    try {
+        const response = await fetch("/data/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pixelData })
+        });
+        const data = await response.json();
+        updatePrediction(data.digit, data.scores[data.digit]);
+        renderBars(data.scores);
+    } catch (err) {
+        console.error("Błąd predykcji:", err);
+        renderBars(new Array(10).fill(0.1));
+    }
+}
 
-// --- Przycisk Rozpoznaj ---
+runPredict();
+
 document.getElementById("recogBtn").addEventListener("click", () => {
     const btn = document.getElementById("recogBtn");
     btn.style.transform = "scale(.97)";
     setTimeout(() => btn.style.transform = "", 110);
-
-    // TODO: zastąpić prawdziwym wywołaniem API
-    // const pixelData = cells.map(c => c.classList.contains("on") ? "1" : "0").join("");
-    // fetch("/data/predict", {
-    //     method: "POST",
-    //     headers: { "Content-Type": "application/json" },
-    //     body: JSON.stringify({ pixelData })
-    // })
-    // .then(r => r.json())
-    // .then(data => {
-    //     updatePrediction(data.digit, data.confidence);
-    //     renderBars(data.scores);
-    // });
+    runPredict();
 });
